@@ -42,7 +42,7 @@ Expose runtime Codex CLI metadata to SDK consumers:
 
 ---
 
-The model constants include the official `rust-v0.163.0` bundled catalog (GPT-6, GPT-5.6, Daybreak, GPT-5.5 and the review model). Constants for other installed CLI catalogs remain usable because installed versions are unrestricted. The catalog regression requires every bundled upstream model to be represented; it does not reject additional verified model constants. Runtime metadata still reads the installed CLI cache and does not infer account access from these constants.
+The model constants include the official `rust-v0.180.0` bundled catalog (GPT-6, GPT-5.6, Daybreak, GPT-5.5 and the review model). Constants for other installed CLI catalogs remain usable because installed versions are unrestricted. The catalog regression requires every bundled upstream model to be represented; it does not reject additional verified model constants. Runtime metadata still reads the installed CLI cache and does not infer account access from these constants.
 
 ## Business Rules
 

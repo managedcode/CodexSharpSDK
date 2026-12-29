@@ -252,7 +252,7 @@ public sealed class CodexThread
         await _turnGate.WaitAsync(linkedCancellationToken).ConfigureAwait(false);
         try
         {
-            var events = live
+            var events = live || normalizedInput.Audio is { Count: > 0 }
                 ? RunLiveStreamedInternalAsync(normalizedInput, turnOptions, linkedCancellationToken)
                 : RunStreamedInternalAsync(normalizedInput, turnOptions, linkedCancellationToken);
             await foreach (var threadEvent in events
@@ -276,6 +276,7 @@ public sealed class CodexThread
         {
             Input = input.Prompt,
             Images = images.Paths,
+            Audio = input.Audio,
             ThreadId = _id,
             BaseUrl = _options.BaseUrl,
             ApiKey = _options.ApiKey,
@@ -366,6 +367,7 @@ public sealed class CodexThread
 
         var promptParts = new List<string>();
         var images = new List<LocalImageInput>();
+        List<AudioInput>? audio = null;
 
         foreach (var item in input)
         {
@@ -373,6 +375,9 @@ public sealed class CodexThread
             {
                 case TextInput textInput:
                     promptParts.Add(textInput.Text);
+                    break;
+                case AudioInput clip:
+                    (audio ??= []).Add(clip);
                     break;
                 case LocalImageInput localImageInput:
                     images.Add(localImageInput);
@@ -382,7 +387,7 @@ public sealed class CodexThread
             }
         }
 
-        return new NormalizedInput(string.Join("\n\n", promptParts), images);
+        return new NormalizedInput(string.Join("\n\n", promptParts), images, audio);
     }
 
     private static TurnOptions EnsureTypedRunOptions(TurnOptions? turnOptions)
@@ -494,7 +499,7 @@ public sealed class CodexThread
         ObjectDisposedException.ThrowIf(Volatile.Read(ref _disposed) == 1, nameof(CodexThread));
     }
 
-    private readonly record struct NormalizedInput(string Prompt, IReadOnlyList<LocalImageInput> Images);
+    private readonly record struct NormalizedInput(string Prompt, IReadOnlyList<LocalImageInput> Images, IReadOnlyList<AudioInput>? Audio = null);
 
     private sealed class ResolvedImages : IAsyncDisposable
     {

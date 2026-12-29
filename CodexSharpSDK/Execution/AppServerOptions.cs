@@ -63,6 +63,10 @@ internal static class AppServerOptions
         {
             inputs.Add((JsonNode)new JsonObject { ["type"] = "localImage", ["path"] = path });
         }
+        foreach (var clip in args.Audio ?? [])
+        {
+            inputs.Add((JsonNode)new JsonObject { ["type"] = "audio", ["url"] = clip.DataUrl });
+        }
         var result = new JsonObject { ["threadId"] = threadId, ["input"] = inputs };
         if (options.ModelReasoningEffort is { } effort)
         { result["effort"] = effort.ToCliValue(); }

@@ -4,5 +4,5 @@ namespace ManagedCode.CodexSharpSDK.Models;
 public static class CodexCliCompatibility
 {
     /// <summary>The upstream CLI version selected for managed installation and release verification; other installed versions are allowed.</summary>
-    public const string TargetVersion = "0.163.0";
+    public const string TargetVersion = "0.180.0";
 }

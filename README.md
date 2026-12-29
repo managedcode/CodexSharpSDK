@@ -502,3 +502,9 @@ await login.WaitForCompletionAsync(cancellationToken);
 ```
 
 `CancelAsync` or disposal terminates unfinished sign-in. Cancelling a completion wait leaves native sign-in running. Credentials stay in the selected CLI profile; select a separate profile for each server user and reuse it for agent execution. See [native sign-in](docs/Features/cli-login.md) for retry, cancellation and profile details.
+
+## Native audio input
+
+Codex CLI 0.180.0 accepts inline audio on app-server turns. Select a model whose input modalities include audio. Use `new AudioInput(wavBytes, "audio/wav")` in a user input list, or include a Microsoft.Extensions.AI `DataContent` with that MIME type in a user message. Both streaming and buffered calls use app-server for audio turns. Normal CLI text and image calls keep their existing transport.
+
+The CLI receives the recording as an inline data URL and may send it to the selected provider. Obtain consent before use. No transcription service, local audio file or API credential is added. A transcription requested from the model is model output and should be reviewed.

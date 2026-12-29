@@ -1,4 +1,5 @@
 using ManagedCode.CodexSharpSDK.Client;
+using ManagedCode.CodexSharpSDK.Models;
 
 namespace ManagedCode.CodexSharpSDK.Execution;
 
@@ -14,6 +15,8 @@ public sealed record CodexExecArgs
     public string? ApiKey { get; init; }
 
     public string? ThreadId { get; init; }
+
+    internal IReadOnlyList<AudioInput>? Audio { get; init; }
 
     public IReadOnlyList<string>? Images { get; init; }
 

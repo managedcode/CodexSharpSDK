@@ -2,6 +2,10 @@ namespace ManagedCode.CodexSharpSDK.Models;
 
 public static class CodexModels
 {
+    public const string Gpt63Astra = "gpt-6.3-astra";
+    public const string Gpt62Astra = "gpt-6.2-astra";
+    public const string Gpt62Sol = "gpt-6.2-sol";
+    public const string Gpt61Terra = "gpt-6.1-terra";
     public const string Gpt6Astra = "gpt-6-astra";
     public const string Gpt61Sol = "gpt-6.1-sol";
     public const string Gpt6Sol = "gpt-6-sol";

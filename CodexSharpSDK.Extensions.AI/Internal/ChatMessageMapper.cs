@@ -10,14 +10,14 @@ internal static class ChatMessageMapper
     private const string ParagraphSeparator = "\n\n";
     private const string ImageMediaPrefix = "image/";
 
-    internal static (string Prompt, List<DataContent> ImageContents) ToCodexInput(IEnumerable<ChatMessage> messages, string? instructions = null)
+    internal static (string Prompt, List<DataContent> Attachments) ToCodexInput(IEnumerable<ChatMessage> messages, string? instructions = null)
     {
         var promptParts = new List<string>();
         if (!string.IsNullOrWhiteSpace(instructions))
         {
             promptParts.Add(string.Concat(SystemPrefix, instructions));
         }
-        var imageContents = new List<DataContent>();
+        var attachments = new List<DataContent>();
 
         foreach (var message in messages)
         {
@@ -40,9 +40,9 @@ internal static class ChatMessageMapper
                     {
                         userTextParts.Add(text);
                     }
-                    else if (content is DataContent dataContent && IsImageMediaType(dataContent.MediaType))
+                    else if (content is DataContent dataContent && (IsImageMediaType(dataContent.MediaType) || IsAudio(dataContent.MediaType)))
                     {
-                        imageContents.Add(dataContent);
+                        attachments.Add(dataContent);
                     }
                 }
 
@@ -60,20 +60,25 @@ internal static class ChatMessageMapper
             }
         }
 
-        return (string.Join(ParagraphSeparator, promptParts), imageContents);
+        return (string.Join(ParagraphSeparator, promptParts), attachments);
     }
 
-    internal static IReadOnlyList<UserInput> BuildUserInput(string prompt, IReadOnlyList<DataContent> imageContents)
+    internal static IReadOnlyList<UserInput> BuildUserInput(string prompt, IReadOnlyList<DataContent> attachments)
     {
-        if (imageContents.Count == 0)
+        if (attachments.Count == 0)
         {
             return [new TextInput(prompt)];
         }
 
         var inputs = new List<UserInput> { new TextInput(prompt) };
 
-        foreach (var dc in imageContents)
+        foreach (var dc in attachments)
         {
+            if (IsAudio(dc.MediaType))
+            {
+                inputs.Add(new AudioInput(dc.Data, dc.MediaType));
+                continue;
+            }
             var fileName = dc.Name ?? GenerateFileName(dc.MediaType);
             if (dc.Data.Length > 0)
             {
@@ -84,6 +89,8 @@ internal static class ChatMessageMapper
 
         return inputs;
     }
+
+    private static bool IsAudio(string mediaType) => mediaType.StartsWith("audio/", StringComparison.OrdinalIgnoreCase);
 
     private static bool IsImageMediaType(string? mediaType) =>
         mediaType is not null && mediaType.StartsWith(ImageMediaPrefix, StringComparison.OrdinalIgnoreCase);

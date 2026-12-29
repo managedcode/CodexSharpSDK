@@ -189,3 +189,9 @@ Native provider failures stop producing response updates, but the adapter contin
 ## Standard MEAI request options
 
 `ChatOptions.Instructions` is included before the supplied messages using the adapter’s existing system-message mapping in both response modes. Existing system and user messages retain their order. Model selection remains supported through `ModelId`. Explicit temperature, nucleus/top-k sampling, maximum output tokens, seed, penalties, stop sequences and non-text response formats are rejected before any native thread/process starts because this adapter does not implement those generation controls. The core typed `OutputSchema` API remains separate; arbitrary MEAI JSON schemas are not silently approximated.
+
+## Native audio input
+
+Codex CLI 0.180.0 accepts inline audio on app-server turns. Select a model whose input modalities include audio. Use `new AudioInput(wavBytes, "audio/wav")` in a user input list, or include a Microsoft.Extensions.AI `DataContent` with that MIME type in a user message. Both streaming and buffered calls use app-server for audio turns. Normal CLI text and image calls keep their existing transport.
+
+The CLI receives the recording as an inline data URL and may send it to the selected provider. Obtain consent before use. No transcription service, local audio file or API credential is added. A transcription requested from the model is model output and should be reviewed.

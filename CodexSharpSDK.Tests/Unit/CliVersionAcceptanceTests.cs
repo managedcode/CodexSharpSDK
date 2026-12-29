@@ -6,7 +6,7 @@ public sealed class CliVersionAcceptanceTests
 {
     private const string VersionOutputPrefix = "codex-cli ";
     private const string OlderVersion = "0.160.1";
-    private const string CurrentVersion = "0.163.0";
+    private const string CurrentVersion = "0.180.0";
     private const string FutureVersion = "9999.0.1-preview.1";
 
     [Test]

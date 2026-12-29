@@ -29,7 +29,7 @@ public sealed class CodexChatClient : IChatClient
         ChatOptionsMapper.ValidateFunctionCallingOptions(options);
         ChatOptionsMapper.ValidateGenerationOptions(options);
 
-        var (prompt, imageContents) = ChatMessageMapper.ToCodexInput(messages, options?.Instructions);
+        var (prompt, attachments) = ChatMessageMapper.ToCodexInput(messages, options?.Instructions);
         var threadOptions = ChatOptionsMapper.ToThreadOptions(options, _options);
         var turnOptions = ChatOptionsMapper.ToTurnOptions(options, cancellationToken);
 
@@ -39,7 +39,7 @@ public sealed class CodexChatClient : IChatClient
 
         using (thread)
         {
-            var userInput = ChatMessageMapper.BuildUserInput(prompt, imageContents);
+            var userInput = ChatMessageMapper.BuildUserInput(prompt, attachments);
             var result = await thread.RunAsync(userInput, turnOptions).ConfigureAwait(false);
             return ChatResponseMapper.ToChatResponse(result, thread.Id);
         }
@@ -54,7 +54,7 @@ public sealed class CodexChatClient : IChatClient
         ChatOptionsMapper.ValidateFunctionCallingOptions(options);
         ChatOptionsMapper.ValidateGenerationOptions(options);
 
-        var (prompt, imageContents) = ChatMessageMapper.ToCodexInput(messages, options?.Instructions);
+        var (prompt, attachments) = ChatMessageMapper.ToCodexInput(messages, options?.Instructions);
         var threadOptions = ChatOptionsMapper.ToThreadOptions(options, _options);
         var turnOptions = ChatOptionsMapper.ToTurnOptions(options, cancellationToken);
 
@@ -64,7 +64,7 @@ public sealed class CodexChatClient : IChatClient
 
         using (thread)
         {
-            var userInput = ChatMessageMapper.BuildUserInput(prompt, imageContents);
+            var userInput = ChatMessageMapper.BuildUserInput(prompt, attachments);
             var streamed = await thread.RunStreamedAsync(userInput, turnOptions)
                 .ConfigureAwait(false);
 
