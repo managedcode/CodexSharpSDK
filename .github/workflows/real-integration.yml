@@ -9,7 +9,9 @@ permissions:
   contents: read
 
 env:
-  DOTNET_VERSION: '10.0.x'
+  DOTNET_VERSION: |-
+    10.0.x
+    11.0.x
   NODE_VERSION: '22'
 
 jobs:
@@ -61,7 +63,7 @@ jobs:
         run: dotnet build ManagedCode.CodexSharpSDK.slnx -c Release -warnaserror --no-restore
 
       - name: Test (full solution)
-        run: dotnet test --solution ManagedCode.CodexSharpSDK.slnx -c Release --no-build -- --treenode-filter "/*/*/*/*[RequiresCodexAuth!=true]"
+        run: dotnet test --solution ManagedCode.CodexSharpSDK.slnx -c Release --no-build --max-parallel-test-modules 1 -- --treenode-filter "/*/*/*/*[RequiresCodexAuth!=true]"
 
       - name: Smoke tests (Codex CLI discover + invoke)
-        run: dotnet test --project CodexSharpSDK.Tests/CodexSharpSDK.Tests.csproj -c Release --no-build -- --treenode-filter "/*/*/*/CodexCli_Smoke_*"
+        run: dotnet test --project CodexSharpSDK.Tests/CodexSharpSDK.Tests.csproj -c Release --no-build --max-parallel-test-modules 1 -- --treenode-filter "/*/*/*/CodexCli_Smoke_*"

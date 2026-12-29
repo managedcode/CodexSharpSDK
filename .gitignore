@@ -878,3 +878,6 @@ Tests/**/LocalModels/
 Apps/**/LocalModels/
 .markitdown
 .quickdup
+
+# Isolated test profiles and Native AOT outputs
+/tests/.sandbox/

@@ -8,7 +8,7 @@
 
 `ManagedCode.CodexSharpSDK` is an open-source .NET SDK for driving the Codex CLI from C#.
 
-It is a CLI-first `.NET 10 / C# 14` SDK aligned with real `codex` runtime behavior, with:
+It is a CLI-first `.NET 10 and 11 / C# 15` SDK aligned with real `codex` runtime behavior, with:
 - thread-based API (`start` / `resume`)
 - streamed JSONL events
 - structured output schema support

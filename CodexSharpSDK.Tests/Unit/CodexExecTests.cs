@@ -856,11 +856,9 @@ public class CodexExecTests
             await stdinWriteFailure.Task.WaitAsync(ClosedInputObservationTimeout);
             await Assert.That(await stdinWriteFailure.Task).IsFalse();
             var stopwatch = Stopwatch.StartNew();
-            var completedTask = await Task.WhenAny(execution, Task.Delay(ClosedInputCleanupAssertionBound));
+            var exception = await CaptureExceptionAsync(execution).WaitAsync(ClosedInputCleanupAssertionBound);
             stopwatch.Stop();
 
-            await Assert.That(ReferenceEquals(completedTask, execution)).IsTrue();
-            var exception = await Assert.That(async () => await execution).ThrowsException();
             await Assert.That(exception).IsTypeOf<TimeoutException>();
             await Assert.That(exception).IsNotTypeOf<CliExecutionFailureException>();
             await Assert.That(stopwatch.Elapsed < ClosedInputCleanupAssertionBound).IsTrue();

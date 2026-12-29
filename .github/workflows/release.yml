@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
 
 env:
-  DOTNET_VERSION: '10.0.x'
+  DOTNET_VERSION: |-
+    10.0.x
+    11.0.x
   NODE_VERSION: '22'
 
 jobs:
@@ -130,7 +132,7 @@ jobs:
       run: dotnet build ManagedCode.CodexSharpSDK.slnx --configuration Release --warnaserror --no-restore
 
     - name: Test (full solution)
-      run: dotnet test --solution ManagedCode.CodexSharpSDK.slnx --configuration Release --no-build -- --treenode-filter "/*/*/*/*[RequiresCodexAuth!=true]"
+      run: dotnet test --solution ManagedCode.CodexSharpSDK.slnx --configuration Release --no-build --max-parallel-test-modules 1 -- --treenode-filter "/*/*/*/*[RequiresCodexAuth!=true]"
 
     - name: Install Native AOT prerequisites
       run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev libssl-dev libbrotli-dev
@@ -141,7 +143,7 @@ jobs:
         ./AotSmoke/artifacts/ManagedCode.CodexSharpSDK.AotSmoke
 
     - name: Codex CLI smoke tests
-      run: dotnet test --project CodexSharpSDK.Tests/CodexSharpSDK.Tests.csproj --configuration Release --no-build -- --treenode-filter "/*/*/*/CodexCli_Smoke_*"
+      run: dotnet test --project CodexSharpSDK.Tests/CodexSharpSDK.Tests.csproj --configuration Release --no-build --max-parallel-test-modules 1 -- --treenode-filter "/*/*/*/CodexCli_Smoke_*"
 
     - name: Pack NuGet packages
       run: |

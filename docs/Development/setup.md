@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- .NET SDK `10.0.103` (see `global.json`)
+- .NET SDK `11.0.100` or newer in the 11.0 series. Install the .NET 10 runtime as well for cross-target tests.
 - Codex CLI available locally (`codex` in PATH) for real runtime usage
 - Git with submodule support
 
@@ -55,3 +55,7 @@ dotnet pack CodexSharpSDK/CodexSharpSDK.csproj -c Release --no-build -o artifact
 - CodeQL: `.github/workflows/codeql.yml`
 - Codex CLI sync watcher: `.github/workflows/codex-cli-watch.yml`
 - Real integration matrix: `.github/workflows/real-integration.yml`
+
+## Sign-in process checks
+
+A CLI that exits during initialization must fail sign-in with InvalidOperationException. The native help-exit test repeats the launch to cover both a closed input pipe and an exit observed by the reader. Cancellation still propagates to the caller.

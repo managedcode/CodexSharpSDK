@@ -45,6 +45,7 @@ public class CliLoginTests
     }
 
     [Test]
+    [Repeat(3)]
     public async Task BeginLogin_NativeHelpExit_IsNotAuthenticationSuccess()
     {
         using var profile = new LoginProfile();
